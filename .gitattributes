@@ -1,0 +1,9 @@
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.py text eol=lf
+*.svg text eol=lf
+*.html text eol=lf
+web/dist/** text=auto eol=lf linguist-generated=true
+# Preserve whitespace in bundled third-party JavaScript template strings.
+web/dist/assets/*.js whitespace=-blank-at-eol

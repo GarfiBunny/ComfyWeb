@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* The prebuilt frontend ships with the source. Never scan a previous build. */
+@source not "../dist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --font-sans: "Inter", "SF Pro Text", "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+:root,
+.dark {
+  --radius: 0.5rem;
+  --background: oklch(0.145 0.004 286);
+  --foreground: oklch(0.955 0.002 286);
+  --card: oklch(0.178 0.004 286);
+  --card-foreground: oklch(0.955 0.002 286);
+  --popover: oklch(0.195 0.004 286);
+  --popover-foreground: oklch(0.955 0.002 286);
+  --primary: oklch(0.92 0.003 286);
+  --primary-foreground: oklch(0.18 0.004 286);
+  --secondary: oklch(0.245 0.004 286);
+  --secondary-foreground: oklch(0.94 0.002 286);
+  --muted: oklch(0.225 0.004 286);
+  --muted-foreground: oklch(0.68 0.006 286);
+  --accent: oklch(0.255 0.004 286);
+  --accent-foreground: oklch(0.955 0.002 286);
+  --destructive: oklch(0.64 0.18 25);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.72 0.004 286 / 60%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+    scrollbar-color: oklch(1 0 0 / 16%) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: oklch(0.74 0.135 276 / 0.32);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+    background-color: oklch(1 0 0 / 18%);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: oklch(1 0 0 / 28%);
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

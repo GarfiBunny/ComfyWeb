@@ -1,0 +1,48 @@
+# Comfy Web stores the admin token, workflows, jobs and images here.
+/data/
+/.runtime/
+/*.zip
+/start.local.bat
+/extra_model_paths.yaml
+.env
+.env.*
+!.env.example
+*.log
+*.log.*
+
+# Keep local workflow exports private.
+/*.json
+
+# Local ComfyUI installations and model weights
+/ComfyUI/
+/ComfyUI-Installs/
+/ComfyUI-Shared/
+/ComfyUI_windows_portable*/
+/models/
+*.safetensors
+*.ckpt
+*.gguf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+
+# Frontend dependencies and caches. Ship web/dist for one-click startup.
+node_modules/
+.pnpm-store/
+.vite/
+*.tsbuildinfo
+/web/dist/**/*.map
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,16 @@
+@echo off
+rem Copy to start.local.bat (UTF-8 without BOM). Remove "rem " on lines you need.
+rem set "COMFYUI_DIR=D:\AI\ComfyUI_windows_portable\ComfyUI"
+rem set "COMFYUI_URL=http://127.0.0.1:8188"
+rem set "COMFYUI_PYTHON=D:\AI\ComfyUI\.venv\Scripts\python.exe"
+rem set "APPMODE_LANG=en"
+rem set "APPMODE_HOST=0.0.0.0"
+rem set "APPMODE_PORT=8189"
+rem set "APPMODE_DATA=D:\ComfyWebData"
+rem set "APPMODE_PYTHON=C:\Python314\python.exe"
+rem set "APPMODE_BROWSER=C:\Program Files\Google\Chrome\Application\chrome.exe"
+rem set "APPMODE_AUTO_START=0"
+rem set "APPMODE_AUTO_NODE=0"
+rem set "APPMODE_OPEN_BROWSER=0"
+rem set "APPMODE_OFFLINE=1"
+rem set "APPMODE_NO_PAUSE=1"
